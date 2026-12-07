@@ -1,0 +1,5 @@
+node_modules/
+.env
+biblioteca.sqlite
+biblioteca.sqlite-shm
+biblioteca.sqlite-wal

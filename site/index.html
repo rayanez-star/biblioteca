@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biblioteca | Sistema de Gestão</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="topo">
+        <div class="topo-conteudo">
+            <a class="marca" href="#inicio">
+                <span class="marca-icone">B</span>
+                <span>
+                    <strong>Biblioteca</strong>
+                    <small>Sistema de gestão</small>
+                </span>
+            </a>
+
+            <nav class="navegacao">
+                <a href="#autores">Autores</a>
+                <a href="#livros">Livros</a>
+                <a href="#emprestimos">Empréstimos</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="conteudo" id="inicio">
+        <section class="boas-vindas">
+            <div>
+                <span class="etiqueta">CONTROLE DO ACERVO</span>
+                <h1>Organize sua biblioteca.</h1>
+                <p>Cadastre autores, mantenha os livros atualizados e acompanhe os empréstimos em um só lugar.</p>
+            </div>
+            <div class="boas-vindas-icone" aria-hidden="true">▤</div>
+        </section>
+
+        <section class="resumo" aria-label="Resumo da biblioteca">
+            <article class="resumo-card">
+                <span class="resumo-rotulo">Autores cadastrados</span>
+                <strong id="totalAutores">0</strong>
+                <span class="resumo-detalhe">Pessoas autoras no acervo</span>
+            </article>
+            <article class="resumo-card">
+                <span class="resumo-rotulo">Livros cadastrados</span>
+                <strong id="totalLivros">0</strong>
+                <span class="resumo-detalhe">Obras disponíveis no sistema</span>
+            </article>
+            <article class="resumo-card">
+                <span class="resumo-rotulo">Empréstimos</span>
+                <strong id="totalEmprestimos">0</strong>
+                <span class="resumo-detalhe">Registros de empréstimo</span>
+            </article>
+        </section>
+
+        <div id="mensagem" class="mensagem" role="status" aria-live="polite"></div>
+
+        <!-- SEÇÃO 1: AUTORES -->
+        <section class="secao" id="autores">
+            <div class="secao-cabecalho">
+                <div>
+                    <span class="etiqueta">CADASTRO 01</span>
+                    <h2>Autores</h2>
+                    <p>Gerencie as pessoas autoras dos livros.</p>
+                </div>
+            </div>
+
+            <div class="painel">
+                <h3 id="tituloFormAutor">Adicionar autor</h3>
+                <form id="formAutor" class="formulario">
+                    <input type="hidden" id="autorId">
+                    <label>
+                        Nome do autor
+                        <input type="text" id="autorNome" maxlength="100" placeholder="Ex.: Machado de Assis" required>
+                    </label>
+                    <label>
+                        Nacionalidade
+                        <input type="text" id="autorNacionalidade" maxlength="60" placeholder="Ex.: Brasileira">
+                    </label>
+                    <div class="acoes-formulario">
+                        <button type="submit" class="botao botao-principal" id="botaoSalvarAutor">Salvar autor</button>
+                        <button type="button" class="botao botao-secundario oculto" id="cancelarAutor">Cancelar edição</button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="painel painel-lista">
+                <div class="lista-cabecalho">
+                    <h3>Autores cadastrados</h3>
+                    <span id="quantidadeAutores" class="contador">0 registros</span>
+                </div>
+                <div class="tabela-responsiva">
+                    <table>
+                        <thead>
+                            <tr><th>ID</th><th>Nome</th><th>Nacionalidade</th><th>Ações</th></tr>
+                        </thead>
+                        <tbody id="listaAutores">
+                            <tr><td colspan="4" class="vazio">Carregando autores...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO 2: LIVROS -->
+        <section class="secao" id="livros">
+            <div class="secao-cabecalho">
+                <div>
+                    <span class="etiqueta">CADASTRO 02</span>
+                    <h2>Livros</h2>
+                    <p>Associe cada livro ao seu autor.</p>
+                </div>
+            </div>
+
+            <div class="painel">
+                <h3 id="tituloFormLivro">Adicionar livro</h3>
+                <form id="formLivro" class="formulario formulario-tres-colunas">
+                    <input type="hidden" id="livroId">
+                    <label class="campo-largo">
+                        Título do livro
+                        <input type="text" id="livroTitulo" maxlength="150" placeholder="Ex.: Dom Casmurro" required>
+                    </label>
+                    <label>
+                        Autor
+                        <select id="livroAutor" required>
+                            <option value="">Selecione um autor</option>
+                        </select>
+                    </label>
+                    <label>
+                        Ano de publicação
+                        <input type="number" id="livroAno" min="1" max="2100" placeholder="1899" required>
+                    </label>
+                    <label>
+                        ISBN (opcional)
+                        <input type="text" id="livroIsbn" maxlength="30" placeholder="978-85-...">
+                    </label>
+                    <div class="acoes-formulario campo-largo">
+                        <button type="submit" class="botao botao-principal" id="botaoSalvarLivro">Salvar livro</button>
+                        <button type="button" class="botao botao-secundario oculto" id="cancelarLivro">Cancelar edição</button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="painel painel-lista">
+                <div class="lista-cabecalho">
+                    <h3>Livros cadastrados</h3>
+                    <span id="quantidadeLivros" class="contador">0 registros</span>
+                </div>
+                <div class="tabela-responsiva">
+                    <table>
+                        <thead>
+                            <tr><th>ID</th><th>Título</th><th>Autor</th><th>Ano</th><th>Ações</th></tr>
+                        </thead>
+                        <tbody id="listaLivros">
+                            <tr><td colspan="5" class="vazio">Carregando livros...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO 3: EMPRÉSTIMOS -->
+        <section class="secao" id="emprestimos">
+            <div class="secao-cabecalho">
+                <div>
+                    <span class="etiqueta">CADASTRO 03</span>
+                    <h2>Empréstimos</h2>
+                    <p>Registre a retirada e a devolução dos livros.</p>
+                </div>
+            </div>
+
+            <div class="painel">
+                <h3 id="tituloFormEmprestimo">Registrar empréstimo</h3>
+                <form id="formEmprestimo" class="formulario formulario-tres-colunas">
+                    <input type="hidden" id="emprestimoId">
+                    <label>
+                        Nome do leitor
+                        <input type="text" id="emprestimoLeitor" maxlength="100" placeholder="Nome de quem retirou" required>
+                    </label>
+                    <label class="campo-largo">
+                        Livro
+                        <select id="emprestimoLivro" required>
+                            <option value="">Selecione um livro</option>
+                        </select>
+                    </label>
+                    <label>
+                        Data do empréstimo
+                        <input type="date" id="emprestimoData" required>
+                    </label>
+                    <label>
+                        Data da devolução
+                        <input type="date" id="emprestimoDevolucao">
+                    </label>
+                    <label>
+                        Situação
+                        <select id="emprestimoStatus" required>
+                            <option value="Em andamento">Em andamento</option>
+                            <option value="Devolvido">Devolvido</option>
+                        </select>
+                    </label>
+                    <div class="acoes-formulario campo-largo">
+                        <button type="submit" class="botao botao-principal" id="botaoSalvarEmprestimo">Salvar empréstimo</button>
+                        <button type="button" class="botao botao-secundario oculto" id="cancelarEmprestimo">Cancelar edição</button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="painel painel-lista">
+                <div class="lista-cabecalho">
+                    <h3>Empréstimos cadastrados</h3>
+                    <span id="quantidadeEmprestimos" class="contador">0 registros</span>
+                </div>
+                <div class="tabela-responsiva">
+                    <table>
+                        <thead>
+                            <tr><th>ID</th><th>Leitor</th><th>Livro</th><th>Empréstimo</th><th>Devolução</th><th>Situação</th><th>Ações</th></tr>
+                        </thead>
+                        <tbody id="listaEmprestimos">
+                            <tr><td colspan="7" class="vazio">Carregando empréstimos...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <footer class="rodape">
+            <span>Projeto acadêmico — Programação Web II</span>
+            <span>Biblioteca • API REST</span>
+        </footer>
+    </main>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
